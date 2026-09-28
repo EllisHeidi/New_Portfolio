@@ -37,3 +37,13 @@ if (sections.length > 1) {
   window.addEventListener('scroll', setActiveLink, { passive: true });
   setActiveLink();
 }
+
+document.querySelectorAll('.project-card').forEach((card) => {
+  const link = card.querySelector('.project-card-link');
+  if (!link) return;
+  card.classList.add('has-link');
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('a, button')) return;
+    window.location.href = link.href;
+  });
+});
