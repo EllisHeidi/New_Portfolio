@@ -47,3 +47,23 @@ document.querySelectorAll('.project-card').forEach((card) => {
     window.location.href = link.href;
   });
 });
+
+// Live "time in role" for ongoing roles: <span class="exp-duration" data-start="YYYY-MM-DD">
+(function () {
+  function formatDuration(start, end) {
+    var total = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+    total = Math.max(total, 0) + 1; // count both the start and current month, like the other roles (e.g. Jun–Jul = 2 mos)
+    var y = Math.floor(total / 12);
+    var m = total % 12;
+    var parts = [];
+    if (y > 0) parts.push(y + (y === 1 ? ' yr' : ' yrs'));
+    if (m > 0 || parts.length === 0) parts.push(m + (m === 1 ? ' mo' : ' mos'));
+    return parts.join(' ');
+  }
+
+  document.querySelectorAll('.exp-duration[data-start]').forEach(function (el) {
+    var start = new Date(el.dataset.start);
+    if (isNaN(start)) return;
+    el.textContent = formatDuration(start, new Date());
+  });
+})();
